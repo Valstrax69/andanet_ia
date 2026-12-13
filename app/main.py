@@ -47,6 +47,10 @@ def health():
         "motor_estado": motor.estado(),
         "modelo_version": motor.version,
         "modelo_datos_version": MODELO_VERSION,
+        # La fecha sale de metadatos.json, no de una variable de entorno: asi la
+        # vista de metricas no depende de que alguien la copie bien en el .env.
+        "entrenado_en": META.get("entrenado_en", ""),
+        "columnas": len(META.get("columnas", [])),
         "clases": len(CLASES),
         "endpoint": os.getenv("ENDPOINT", "") if motor.nombre == "sagemaker" else "",
     }

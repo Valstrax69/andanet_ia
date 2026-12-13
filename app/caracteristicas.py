@@ -8,11 +8,11 @@ modelo/vectorizador.pkl.
 TF-IDF cuenta cada palabra y cada par de palabras seguidas (bigrama), y despues
 le baja el peso a las que aparecen en muchos mensajes. Esa es la parte que
 importa: "mi" y "quiero" salen en todos los mensajes y no distinguen nada, en
-cambio "boleta" o "router" si. Son 897 columnas, fijas, en el orden que guarda
+cambio "boleta" o "router" si. Son 826 columnas, fijas, en el orden que guarda
 metadatos.json.
 
 Este modulo lo usan los dos motores. El de EP2 vectoriza y predice en el mismo
-proceso; el de EP3 vectoriza aqui y manda los 897 numeros al endpoint de
+proceso; el de EP3 vectoriza aqui y manda los 826 numeros al endpoint de
 SageMaker. Asi el entrenamiento y los dos motores ven exactamente lo mismo.
 """
 import html
